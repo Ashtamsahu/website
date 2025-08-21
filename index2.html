@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHub - Premium Rental Properties</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
+    <style>
+        /* CSS Variables */
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --accent-color: #ffe66d;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --text-light: #b2bec3;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-dark: #2d3436;
+    --border-color: #e9ecef;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 25px rgba(0,0,0,0.15);
+    --shadow-xl: 0 15px 35px rgba(0,0,0,0.1);
+    --gradient-primary: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    --gradient-secondary: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    --gradient-accent: linear-gradient(135deg, #ffe66d 0%, #ff9a56 100%);
+    --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --sidebar-width: 280px;
+    --header-height: 70px;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Top Navigation Bar */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+}
+
+.nav-logo i {
+    font-size: 28px;
+    color: var(--primary-color);
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo-text .hub {
+    color: var(--secondary-color);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+    background-color: rgba(255, 107, 107, 0.1);
+}
+
+.nav-link i {
+    font-size: 16px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.action-btn.primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.action-btn.secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.action-btn.secondary:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+}
+
+.mobile-menu-btn span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+    background-color: rgba(255, 107, 107, 0.1);
+    color: var(--primary-color);
+}
+
+.mobile-nav-link i {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+.mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 0;
+    min-height: 100vh;
+    padding-top: var(--header-height);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: var(--gradient-bg);
+    overflow: hidden;
+    padding: 80px 0;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.hero-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: float 8s ease-in-out infinite;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    right: 10%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 20%;
+    left: 5%;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    right: 30%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-30px) rotate(120deg); }
+    66% { transform: translateY(15px) rotate(240deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    text-align: center;
+    color: white;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 50px;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-search {
+    margin-bottom: 60px;
+}
+
+.search-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-xl);
+}
+
+.search-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.search-field:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.search-field i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.search-field input,
+.search-field select {
+    border: none;
+    outline: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    width: 100%;
+}
+
+.search-field input::placeholder {
+    color: var(--text-light);
+}
+
+.search-btn {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 20px;
+    color: white;
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Properties Section */
+.properties {
+    padding: 120px 0;
+    background: var(--bg-secondary);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.section-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.property-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: white;
+    border: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.property-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+}
+
+.property-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.1);
+}
+
+.property-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.property-badge:not(.new):not(.premium) {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.property-badge.new {
+    background: var(--gradient-secondary);
+    color: white;
+}
+
+.property-badge.premium {
+    background: var(--gradient-accent);
+    color: var(--text-primary);
+}
+
+.property-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.property-card:hover .property-actions {
+    opacity: 1;
+}
+
+.action-btn-small {
+    width: 35px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+}
+
+.action-btn-small:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.property-content {
+    padding: 25px;
+}
+
+.property-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.period {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.property-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.property-location {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.property-features {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.feature i {
+    color: var(--primary-color);
+}
+
+.property-amenities {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.amenity {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.view-property-btn {
+    width: 100%;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.view-property-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Services Section */
+.services {
+    padding: 120px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.service-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+}
+
+.service-card.featured {
+    background: var(--gradient-primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.service-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--accent-color);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.service-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--gradient-secondary);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.service-card.featured .service-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.service-card.featured p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.service-features {
+    list-style: none;
+}
+
+.service-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.service-card.featured .service-features li {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.service-features i {
+    color: var(--secondary-color);
+    font-size: 12px;
+}
+
+.service-card.featured .service-features i {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* About Section */
+.about {
+    padding: 120px 0;
+    background: var(--bg-secondary);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+.about-highlights {
+    margin-bottom: 40px;
+}
+
+.highlight-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.highlight-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-secondary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.highlight-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.highlight-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.about-cta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.cta-btn.primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.cta-btn.secondary {
+    background: white;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.about-visual {
+    position: relative;
+}
+
+.visual-container {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.visual-container img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.visual-overlay {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+}
+
+.overlay-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.card-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.card-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Contact Section */
+.contact {
+    padding: 120px 0;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.info-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.info-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.map-container {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.map-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.map-header h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.map-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gradient-secondary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.form-header h3 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.form-header p {
+    color: var(--text-secondary);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background: var(--bg-primary);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+    background: var(--gradient-primary);
+    border-color: transparent;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Footer */
+.footer {
+    background: var(--bg-dark);
+    color: white;
+    padding: 80px 0 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+}
+
+.footer-section.main {
+    max-width: 300px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-logo i {
+    color: var(--primary-color);
+}
+
+.footer-logo .hub {
+    color: var(--secondary-color);
+}
+
+.footer-description {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.footer-section h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 12px;
+}
+
+.footer-section ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+.footer-section ul li a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.footer-badges {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .search-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .about-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 40px 0;
+        min-height: 80vh;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .search-container {
+        padding: 15px;
+    }
+    
+    .properties-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .property-filters {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    
+    .filter-btn {
+        white-space: nowrap;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .hero-content {
+        padding: 0 15px;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .property-card,
+    .service-card,
+    .form-container {
+        margin: 0 15px;
+    }
+    
+    .info-cards {
+        gap: 20px;
+    }
+    
+    .info-card {
+        padding: 20px;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: pulse 2s infinite;
+}
+
+/* Smooth transitions for all elements */
+* {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+    </style>
+
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar" id="topNavbar">
+        <div class="nav-logo" style="height: var(--header-height); display: flex; align-items: center; padding-left: 20px;">
+            <div class="logo-container">
+                <i class="fas fa-home-lg-alt"></i>
+                <span class="logo-text">Rent<span class="hub">Hub</span></span>
+            </div>
+        </div>
+        <div class="nav-container">
+            <div class="nav-right">
+                <div class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i>&nbsp;&nbsp;Home</a></li>
+                        <li><a href="#properties" class="nav-link"><i class="fas fa-building"></i>Properties</a></li>
+                        <li><a href="#services" class="nav-link"><i class="fas fa-concierge-bell"></i>Services</a></li>
+                        <li><a href="#about" class="nav-link"><i class="fas fa-users"></i>About</a></li>
+                        <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i>Contact</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <a href="#properties" class="action-btn primary">
+                            <i class="fas fa-search"></i>
+                            <span>Find Rental</span>
+                        </a>
+                        <a href="#contact" class="action-btn secondary">
+                            <i class="fas fa-plus"></i>
+                            <span>List Property</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-nav-link active"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="#properties" class="mobile-nav-link"><i class="fas fa-building"></i>Properties</a></li>
+                <li><a href="#services" class="mobile-nav-link"><i class="fas fa-concierge-bell"></i>Services</a></li>
+                <li><a href="#about" class="mobile-nav-link"><i class="fas fa-users"></i>About</a></li>
+                <li><a href="#contact" class="mobile-nav-link"><i class="fas fa-envelope"></i>Contact</a></li>
+            </ul>
+            
+            <div class="mobile-actions">
+                <a href="#properties" class="action-btn primary">
+                    <i class="fas fa-search"></i>
+                    <span>Find Rental</span>
+                </a>
+                <a href="#contact" class="action-btn secondary">
+                    <i class="fas fa-plus"></i>
+                    <span>List Property</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-background">
+                <div class="hero-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Premium Rentals</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Find Your Perfect
+                        <span class="gradient-text">Rental Home</span>
+                        Today
+                    </h1>
+                    <p class="hero-description">
+                        Discover amazing rental properties in prime locations. From cozy apartments to luxury homes, 
+                        we have the perfect space waiting for you.
+                    </p>
+                    <!-- Search bar removed. Hero section spacing adjusted. -->
+                    <div style="height: 32px;"></div>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,200+</h3>
+                            <p>Properties</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>5,000+</h3>
+                            <p>Happy Tenants</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>50+</h3>
+                            <p>Locations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Properties -->
+        <section id="properties" class="properties">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-gem"></i>
+                        <span>Featured Properties</span>
+                    </div>
+                    <h2 class="section-title">Discover Amazing Rentals</h2>
+                    <p class="section-subtitle">Handpicked properties that offer the best value and comfort</p>
+                </div>
+                
+                <div class="property-filters">
+                    <button class="filter-btn active" data-filter="all">All Properties</button>
+                    <button class="filter-btn" data-filter="apartment">Apartments</button>
+                    <button class="filter-btn" data-filter="house">Houses</button>
+                    <button class="filter-btn" data-filter="studio">Studios</button>
+                </div>
+                
+                <div class="properties-grid">
+                    <div class="property-card" data-category="apartment">
+                        <div class="property-image">
+                            <img src="https://images.unsplash.com/photo-1664372623516-0b1540d6771e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8TW9kZXJuJTIwQXBhcnRtZW50fGVufDB8fDB8fHww" alt="Modern Apartment">
+                            <div class="property-badge">Featured</div>
+                        </div>
+                        <div class="property-content">
+                            <div class="property-price">
+                                <span class="price">$1,200</span>
+                                <span class="period">/month</span>
+                            </div>
+                            <h3 class="property-title">Modern Downtown Apartment</h3>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Downtown District, City Center
+                            </p>
+                            <div class="property-features">
+                                <span class="feature"><i class="fas fa-bed"></i> 2 Beds</span>
+                                <span class="feature"><i class="fas fa-bath"></i> 2 Baths</span>
+                                <span class="feature"><i class="fas fa-ruler-combined"></i> 850 sq ft</span>
+                            </div>
+                            <div class="property-amenities">
+                                <span class="amenity">WiFi</span>
+                                <span class="amenity">Parking</span>
+                                <span class="amenity">Gym</span>
+                            </div>
+                            <button class="view-property-btn" data-property="1">
+                                <span>View Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="property-card" data-category="house">
+                        <div class="property-image">
+                            <img src="https://images.unsplash.com/photo-1516281717304-181e285c6e58?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8RmFtaWx5JTIwSG9tZSUyMGJ1aWxkaW5nfGVufDB8fDB8fHww" alt="Family House">
+                            <div class="property-badge new">New</div>
+                        </div>
+                        <div class="property-content">
+                            <div class="property-price">
+                                <span class="price">$2,500</span>
+                                <span class="period">/month</span>
+                            </div>
+                            <h3 class="property-title">Spacious Family House</h3>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Suburban Area, Green Valley
+                            </p>
+                            <div class="property-features">
+                                <span class="feature"><i class="fas fa-bed"></i> 4 Beds</span>
+                                <span class="feature"><i class="fas fa-bath"></i> 3 Baths</span>
+                                <span class="feature"><i class="fas fa-ruler-combined"></i> 1,800 sq ft</span>
+                            </div>
+                            <div class="property-amenities">
+                                <span class="amenity">Garden</span>
+                                <span class="amenity">Garage</span>
+                                <span class="amenity">Pool</span>
+                            </div>
+                            <button class="view-property-btn" data-property="2">
+                                <span>View Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="property-card" data-category="studio">
+                        <div class="property-image">
+                            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Q296eSUyMFN0dWRpb3xlbnwwfHwwfHx8MA%3D%3D" alt="Cozy Studio">
+                        </div>
+                        <div class="property-content">
+                            <div class="property-price">
+                                <span class="price">$800</span>
+                                <span class="period">/month</span>
+                            </div>
+                            <h3 class="property-title">Cozy Studio Loft</h3>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Arts District, Creative Quarter
+                            </p>
+                            <div class="property-features">
+                                <span class="feature"><i class="fas fa-bed"></i> Studio</span>
+                                <span class="feature"><i class="fas fa-bath"></i> 1 Bath</span>
+                                <span class="feature"><i class="fas fa-ruler-combined"></i> 450 sq ft</span>
+                            </div>
+                            <div class="property-amenities">
+                                <span class="amenity">WiFi</span>
+                                <span class="amenity">Furnished</span>
+                                <span class="amenity">Rooftop</span>
+                            </div>
+                            <button class="view-property-btn" data-property="3">
+                                <span>View Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="property-card" data-category="apartment">
+                        <div class="property-image">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8THV4dXJ5JTIwQXBhcnRtZW50fGVufDB8fDB8fHww" alt="Luxury Apartment">
+                            <div class="property-badge premium">Premium</div>
+                        </div>
+                        <div class="property-content">
+                            <div class="property-price">
+                                <span class="price">$3,200</span>
+                                <span class="period">/month</span>
+                            </div>
+                            <h3 class="property-title">Luxury Penthouse</h3>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Skyline Tower, Premium District
+                            </p>
+                            <div class="property-features">
+                                <span class="feature"><i class="fas fa-bed"></i> 3 Beds</span>
+                                <span class="feature"><i class="fas fa-bath"></i> 2 Baths</span>
+                                <span class="feature"><i class="fas fa-ruler-combined"></i> 1,200 sq ft</span>
+                            </div>
+                            <div class="property-amenities">
+                                <span class="amenity">City View</span>
+                                <span class="amenity">Concierge</span>
+                                <span class="amenity">Spa</span>
+                            </div>
+                            <button class="view-property-btn" data-property="4">
+                                <span>View Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-concierge-bell"></i>
+                        <span>Our Services</span>
+                    </div>
+                    <h2 class="section-title">Complete Rental Solutions</h2>
+                    <p class="section-subtitle">Everything you need for a seamless rental experience</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <h3>Property Search</h3>
+                        <p>Advanced search filters to find your perfect rental match based on location, budget, and preferences.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Smart Matching Algorithm</li>
+                            <li><i class="fas fa-check"></i> Real-time Availability</li>
+                            <li><i class="fas fa-check"></i> Virtual Tours</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card featured">
+                        <div class="service-badge">Most Popular</div>
+                        <div class="service-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Full-Service Management</h3>
+                        <p>Complete property management from tenant screening to maintenance, handled by our expert team.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Tenant Screening</li>
+                            <li><i class="fas fa-check"></i> Rent Collection</li>
+                            <li><i class="fas fa-check"></i> 24/7 Maintenance</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Lease Management</h3>
+                        <p>Streamlined lease processing with digital contracts, automated renewals, and legal compliance.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Digital Contracts</li>
+                            <li><i class="fas fa-check"></i> Auto Renewals</li>
+                            <li><i class="fas fa-check"></i> Legal Support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="section-badge">
+                            <i class="fas fa-award"></i>
+                            <span>About RentHub</span>
+                        </div>
+                        <h2 class="section-title">Your Trusted Rental Partner</h2>
+                        <p class="about-description">
+                            For over a decade, RentHub has been connecting tenants with their dream homes and helping 
+                            property owners maximize their investments. Our innovative platform and dedicated team make 
+                            renting simple, secure, and satisfying for everyone involved.
+                        </p>
+                        
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-shield-check"></i>
+                                </div>
+                                <div class="highlight-content">
+                                    <h4>Verified Properties</h4>
+                                    <p>Every listing is thoroughly verified and inspected</p>
+                                </div>
+                            </div>
+                            
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="highlight-content">
+                                    <h4>24/7 Support</h4>
+                                    <p>Round-the-clock assistance for all your needs</p>
+                                </div>
+                            </div>
+                            
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="highlight-content">
+                                    <h4>Mobile App</h4>
+                                    <p>Manage everything from our intuitive mobile app</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-cta">
+                            <button id="aboutLearnMoreBtn" class="cta-btn primary">
+                                <span>Learn More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="about-visual">
+                        <div class="visual-container">
+                            <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" alt="Our Team">
+                            <div class="visual-overlay">
+                                <div class="overlay-card">
+                                    <div class="card-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h4>Expert Team</h4>
+                                        <p>50+ Professionals</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-envelope"></i>
+                        <span>Get In Touch</span>
+                    </div>
+                    <h2 class="section-title">Ready to Find Your Home?</h2>
+                    <p class="section-subtitle">Contact us today and let's find your perfect rental property</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Visit Our Office</h4>
+                                    <p>456 Rental Avenue<br>Suite 200, Metro City, MC 54321</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Call Us</h4>
+                                    <p>+1 (555) 123-4567<br>Mon - Sun, 8AM - 10PM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Email Us</h4>
+                                    <p>hello@renthub.com<br>support@renthub.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Map -->
+                        <div class="map-container">
+                            <div class="map-header">
+                                <h4>Find Us Here</h4>
+                            </div>
+                            <div class="map">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.1234567890123!2d-74.0059413!3d40.7127753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQyJzQ2LjAiTiA3NMKwMDAnMjEuNCJX!5e0!3m2!1sen!2sus!4v1234567890123"
+                                    width="100%" 
+                                    height="300" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-section">
+                        <div class="form-container">
+                            <div class="form-header">
+                                <h3>Send us a Message</h3>
+                                <p>We'll get back to you within 24 hours</p>
+                            </div>
+                            
+                            <form class="contact-form" id="contactForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="interest">I'm Interested In</label>
+                                    <select id="interest" name="interest" required>
+                                        <option value="">Select an option</option>
+                                        <option value="renting">Renting a Property</option>
+                                        <option value="listing">Listing My Property</option>
+                                        <option value="management">Property Management</option>
+                                        <option value="consultation">Free Consultation</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="budget">Budget Range</label>
+                                    <select id="budget" name="budget">
+                                        <option value="">Select budget range</option>
+                                        <option value="500-1000">$500 - $1,000</option>
+                                        <option value="1000-2000">$1,000 - $2,000</option>
+                                        <option value="2000-3000">$2,000 - $3,000</option>
+                                        <option value="3000+">$3,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your rental needs or any questions you have..."></textarea>
+                                </div>
+                                
+                                <div class="form-group checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="newsletter" name="newsletter">
+                                        <span class="checkmark"></span>
+                                        Subscribe to our newsletter for the latest property updates
+                                    </label>
+                                </div>
+                                
+                                <button id="submitBtn" type="submit" class="submit-btn">
+                                    <span>Book Appointment</span>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                                <div id="formSuccess" style="display:none;" class="mt-4 text-green-700 bg-green-100 border border-green-300 rounded p-3 text-center font-semibold">Thank you! Your message has been sent. Our agent will contact you shortly.</div>
+                                <div id="formError" style="display:none;" class="mt-4 text-red-700 bg-red-100 border border-red-300 rounded p-3 text-center font-semibold">Sorry, there was a problem submitting your message. Please try again later.</div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section main">
+                        <div class="footer-logo">
+                            <i class="fas fa-home-lg-alt"></i>
+                            <span>Rent<span class="hub">Hub</span></span>
+                        </div>
+                        <p class="footer-description">
+                            Your trusted partner in finding the perfect rental property. 
+                            Making renting simple, secure, and satisfying.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>For Tenants</h4>
+                        <ul>
+                            <li><a href="#">Browse Properties</a></li>
+                            <li><a href="#">Rental Application</a></li>
+                            <li><a href="#">Tenant Portal</a></li>
+                            <li><a href="#">Maintenance Requests</a></li>
+                            <li><a href="#">Rental Insurance</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>For Landlords</h4>
+                        <ul>
+                            <li><a href="#">List Your Property</a></li>
+                            <li><a href="#">Property Management</a></li>
+                            <li><a href="#">Tenant Screening</a></li>
+                            <li><a href="#">Rent Collection</a></li>
+                            <li><a href="#">Market Analysis</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Accessibility</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="footer-bottom-content">
+                        <p>&copy; 2024 RentHub. All rights reserved.</p>
+                        <div class="footer-badges">
+                            <span class="badge">Trusted Platform</span>
+                            <span class="badge">Secure Payments</span>
+                            <span class="badge">24/7 Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Property Details Modal (guaranteed working) -->
+    <div id="propertyModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+      <div style="background:#fff; border-radius:16px; max-width:500px; width:90%; padding:32px 24px; position:relative; box-shadow:0 8px 32px rgba(0,0,0,0.2); display:flex; flex-direction:column;">
+        <button id="closePropertyModal" style="position:absolute; top:16px; right:16px; background:none; border:none; font-size:2rem; cursor:pointer; color:#888;">&times;</button>
+        <div id="propertyModalBody"></div>
+      </div>
+    </div>
+    <script>
+    const propertyDetails = [
+      {
+        title: 'Modern Downtown Apartment',
+        price: '$1,200 /month',
+        location: 'Downtown District, City Center',
+        beds: '2 Beds',
+        baths: '2 Baths',
+        size: '850 sq ft',
+        amenities: ['WiFi', 'Parking', 'Gym'],
+        description: 'A stylish modern apartment in the heart of the city, perfect for professionals and small families. Close to all amenities and public transport.'
+      },
+      {
+        title: 'Spacious Family House',
+        price: '$2,500 /month',
+        location: 'Suburban Area, Green Valley',
+        beds: '4 Beds',
+        baths: '3 Baths',
+        size: '1,800 sq ft',
+        amenities: ['Garden', 'Garage', 'Pool'],
+        description: 'A spacious house with a beautiful garden and pool, ideal for families looking for comfort and space in a quiet neighborhood.'
+      },
+      {
+        title: 'Cozy Studio Loft',
+        price: '$800 /month',
+        location: 'Arts District, Creative Quarter',
+        beds: 'Studio',
+        baths: '1 Bath',
+        size: '450 sq ft',
+        amenities: ['WiFi', 'Furnished', 'Rooftop'],
+        description: 'A cozy, fully-furnished studio loft with rooftop access, perfect for singles or students in a vibrant artsy area.'
+      },
+      {
+        title: 'Luxury Penthouse',
+        price: '$3,200 /month',
+        location: 'Skyline Tower, Premium District',
+        beds: '3 Beds',
+        baths: '2 Baths',
+        size: '1,200 sq ft',
+        amenities: ['City View', 'Concierge', 'Spa'],
+        description: 'A luxury penthouse with breathtaking city views and premium amenities, offering the ultimate in comfort and style.'
+      }
+    ];
+    window.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.view-property-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          var idx = parseInt(this.getAttribute('data-property'), 10) - 1;
+          var prop = propertyDetails[idx];
+          if (!prop) return;
+          document.getElementById('propertyModalBody').innerHTML = `
+            <h2 style=\"font-size:2rem; font-weight:700; margin-bottom:8px;\">${prop.title}</h2>
+            <div style=\"color:#ff6b6b; font-size:1.2rem; font-weight:600; margin-bottom:8px;\">${prop.price}</div>
+            <div style=\"margin-bottom:8px;\"><i class='fas fa-map-marker-alt' style='color:#4ecdc4;'></i> ${prop.location}</div>
+            <div style=\"margin-bottom:8px;\">${prop.beds} &nbsp; | &nbsp; ${prop.baths} &nbsp; | &nbsp; ${prop.size}</div>
+            <div style=\"margin-bottom:12px;\">
+              <strong>Amenities:</strong> ${prop.amenities.map(function(a){return `<span style='background:#f8f9fa; color:#636e72; padding:2px 8px; border-radius:8px; margin-right:4px; font-size:0.95em;'>${a}</span>`;}).join(' ')}
+            </div>
+            <div style=\"color:#636e72; margin-bottom:8px;\">${prop.description}</div>
+          `;
+          document.getElementById('propertyModal').style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      document.getElementById('closePropertyModal').onclick = function() {
+        document.getElementById('propertyModal').style.display = 'none';
+        document.body.style.overflow = '';
+      };
+      document.getElementById('propertyModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      // About Learn More modal
+      var aboutBtn = document.getElementById('aboutLearnMoreBtn');
+      if (aboutBtn) {
+        aboutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.getElementById('propertyModalBody').innerHTML = `
+            <h2 style="font-size:2rem; font-weight:700; margin-bottom:8px;">About RentHub</h2>
+            <div style="color:#ff6b6b; font-size:1.2rem; font-weight:600; margin-bottom:8px;">Your Trusted Rental Partner</div>
+            <div style="margin-bottom:12px; color:#636e72;">For over a decade, RentHub has been connecting tenants with their dream homes and helping property owners maximize their investments. Our innovative platform and dedicated team make renting simple, secure, and satisfying for everyone involved.</div>
+            <ul style='margin-bottom:12px; color:#636e72; padding-left:20px;'>
+              <li>✔ Verified Properties: Every listing is thoroughly verified and inspected</li>
+              <li>✔ 24/7 Support: Round-the-clock assistance for all your needs</li>
+              <li>✔ Mobile App: Manage everything from our intuitive mobile app</li>
+            </ul>
+            <div style='color:#636e72;'>Contact us to learn more about our services and how we can help you find your perfect rental or manage your property with ease.</div>
+          `;
+          document.getElementById('propertyModal').style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+    });
+    </script>
+</body>
+</html>
